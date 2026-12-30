@@ -1,0 +1,25 @@
+.mt-theme{position:fixed;bottom:12px;left:12px;z-index:1001;direction:rtl}
+#mtThemeToggle{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #c9d7f4;border-radius:999px;background:#151b65;color:white;font:700 14px Arial,sans-serif;box-shadow:0 3px 12px #0003}
+[data-theme=dark],[data-theme=night]{color-scheme:dark}
+[data-theme=dark]{--theme-bg:#172238;--theme-card:#21304b;--theme-ink:#eef4ff;--theme-sub:#b9c5d8;--theme-border:#435675;--theme-accent:#9db5ff}
+[data-theme=night]{--theme-bg:#0c111c;--theme-card:#151c29;--theme-ink:#f7efdc;--theme-sub:#c5bda9;--theme-border:#3c4655;--theme-accent:#e3c883}
+:is([data-theme=dark],[data-theme=night]) body{background:var(--theme-bg)!important;color:var(--theme-ink)!important;--paper:var(--theme-bg);--ink:var(--theme-ink);--sub:var(--theme-sub);--border:var(--theme-border)}
+:is([data-theme=dark],[data-theme=night]) :is(.studio-top,.course-panel,.stage-main,.right,.tools-panel,.summary-box,.notes,.stage,.stage-bottom,.stage-bar,.panel-heading,.v2-content,.v2-tile,.v2-body,.v2-note,.v2-empty,.v2-title,.v2-card,.adm-main,.adm-top,.adm-sb,.apg,.card,.hero,.site-nav,.site-header,header,footer,dialog,.interaction-card,.interaction-item,.tool-grid button,.workflow button,.lesson-item,.template-action,.web-inner,.learn-badge-card){background:var(--theme-card)!important;color:var(--theme-ink)!important;border-color:var(--theme-border)!important}
+:is([data-theme=dark],[data-theme=night]) :is(h1,h2,h3,h4,b,strong,.head-title,.learn-header .head-title b,#lessonTitle,.panel-heading h2,.muted,.eyebrow,small,.v2-title h1){color:var(--theme-ink)!important}
+:is([data-theme=dark],[data-theme=night]) :is(input,select,textarea,.outline,.btn-outline,.learn-navigation button,.lesson-item,.pill,.marker-rail button){background:var(--theme-bg)!important;color:var(--theme-ink)!important;border-color:var(--theme-border)!important}
+:is([data-theme=dark],[data-theme=night]) .lesson-item.active{border-color:var(--theme-accent)!important}
+:is([data-theme=dark],[data-theme=night]) #markerRail{background:var(--theme-bg)!important}
+:is([data-theme=dark],[data-theme=night]) a{color:var(--theme-accent)}
+:is([data-theme=dark],[data-theme=night]) #mtThemeToggle{background:var(--theme-card);color:var(--theme-ink);border-color:var(--theme-border)}
+/* Keep document and video surfaces true to the original course media. */
+:is([data-theme=dark],[data-theme=night]) .viewer :is(.docx,.slide,.pptx-slide){color-scheme:light;color:#172238}
+@media(max-width:480px){.mt-theme{bottom:8px;left:8px}#mtThemeToggle{font-size:12px;padding:8px 10px}}
+:is([data-theme=dark],[data-theme=night]) :is(.learn-badge-card>span,.lesson-item>span:first-child,.panel-icon){background:var(--theme-bg)!important;color:var(--theme-accent)!important}
+:is([data-theme=dark],[data-theme=night]) :is(.cc,.bc,.feat,.inst-card,.cpn,.admc,.mci,.mc,.fcrd,.adm-head,.adm-foot,.footer,.nav,.announce-bar,.cal-d,.card-p,.v2-cover,.v2-row,.v2-table,.v2-form,.v2-dialog,.v2-progress){background:var(--theme-card)!important;color:var(--theme-ink)!important;border-color:var(--theme-border)!important}
+:is([data-theme=dark],[data-theme=night]) :is(.cc-title,.cc-desc,.cc-meta,.cc-price,.bc-title,.bc-exc,.feat-title,.feat-desc,.inst-name,.inst-role,.hero-desc,.mi-label,.bar-nm,.bar-val,.fn,.fld label,.v2-note,.v2-pre,.v2-body p,th,td){color:var(--theme-ink)!important}
+:is([data-theme=dark],[data-theme=night]) :is(.btn-white,.btn-ghost,.back-btn,.btn-outline,.v2-table th){background:var(--theme-bg)!important;color:var(--theme-ink)!important;border-color:var(--theme-border)!important}
+:is([data-theme=dark],[data-theme=night]) .learner-only :is(.learn-welcome,.learn-focus){background:var(--theme-card)!important;border-color:var(--theme-border)!important;color:var(--theme-ink)!important}
+:is([data-theme=dark],[data-theme=night]) .learner-only :is(.learn-welcome h1,.learn-welcome p,.learn-counter,.learn-counter b,.learn-focus h2,.learn-focus p,.learn-focus small,.learn-kicker,.learn-progress-text strong,.learn-focus-kicker){color:var(--theme-ink)!important}
+:is([data-theme=dark],[data-theme=night]) .learner-only .learn-focus-kicker b{background:var(--theme-bg);border-color:var(--theme-border);color:var(--theme-accent)!important}
+:is([data-theme=dark],[data-theme=night]) .learner-only .learn-track{background:var(--theme-border)}
+:is([data-theme=dark],[data-theme=night]) .learner-only .learn-focus:after{opacity:.1}
