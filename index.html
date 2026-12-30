@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متمرس برو | المنصة التدريبية V0.3</title>
+<meta name="description" content="عرض عام تجريبي للمنصة؛ بيانات تجريبية فقط. لا تسجيل حقيقي، لا دفع، لا اعتماد.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+:root{
+  --ink:#0f172a;--ink2:#334155;--ink3:#64748b;--ink4:#94a3b8;
+  --bg:#f8fafc;--bg2:#f1f5f9;--surface:#fff;
+  --brand:#1d4ed8;--brand2:#2563eb;--brand-l:#dbeafe;
+  --green:#059669;--green-l:#d1fae5;
+  --amber:#d97706;--amber-l:#fef3c7;
+  --red:#dc2626;--red-l:#fee2e2;
+  --nelc:#006341;--nelc-l:#d1fae5;
+  --border:#e2e8f0;--border2:#cbd5e1;
+  --r:12px;--r2:8px;
+  --shadow:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.05);
+  --shadow2:0 8px 32px rgba(15,23,42,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);direction:rtl;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+button{font-family:'Tajawal',sans-serif;cursor:pointer;border:none;}
+.hidden{display:none!important;}
+
+/* ── TAGS ── */
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.tag-blue{background:var(--brand-l);color:var(--brand);}
+.tag-green{background:var(--green-l);color:var(--green);}
+.tag-amber{background:var(--amber-l);color:var(--amber);}
+.tag-red{background:var(--red-l);color:var(--red);}
+.tag-gray{background:var(--bg2);color:var(--ink3);}
+.tag-nelc{background:#e6f2ec;color:var(--nelc);}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 22px;border-radius:var(--r2);font-size:13.5px;font-weight:700;transition:all .18s;cursor:pointer;border:none;}
+.btn-brand{background:var(--brand);color:#fff;}.btn-brand:hover{background:var(--brand2);box-shadow:0 4px 14px rgba(29,78,216,.35);}
+.btn-outline{background:transparent;border:1.5px solid var(--border2);color:var(--ink2);}.btn-outline:hover{border-color:var(--brand);color:var(--brand);}
+.btn-ghost{background:transparent;color:var(--ink3);}.btn-ghost:hover{background:var(--bg2);}
+.btn-white{background:#fff;color:var(--brand);}.btn-white:hover{background:var(--brand-l);}
+.btn-success{background:var(--green-l);color:var(--green);}
+.btn-danger{background:var(--red-l);color:var(--red);}
+.btn-nelc{background:var(--nelc);color:#fff;}.btn-nelc:hover{background:#004d31;}
+.btn-sm{padding:7px 14px;font-size:12px;}
+.btn-full{width:100%;}
+
+/* ── CARD ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);}
+.card-p{padding:22px;}
+
+/* ── FORM ── */
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.fld label{font-size:12px;font-weight:700;color:var(--ink3);}
+.fld label .req{color:var(--red);}
+.fld input,.fld select,.fld textarea{border:1.5px solid var(--border);border-radius:var(--r2);padding:10px 13px;font-size:13px;font-family:'Tajawal',sans-serif;color:var(--ink);background:#fff;outline:none;transition:border .15s;}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--brand);}
+.fld textarea{resize:vertical;min-height:85px;}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+
+/* ── TOGGLE ── */
+.tgl{width:44px;height:25px;background:var(--border2);border-radius:13px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0;}
+.tgl.on{background:var(--brand);}
+.tgl::after{content:'';position:absolute;width:19px;height:19px;background:#fff;border-radius:50%;top:3px;right:3px;transition:right .2s;box-shadow:0 1px 4px rgba(0,0,0,.2);}
+.tgl.on::after{right:calc(100% - 22px);}
+.tgl-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border);}
+.tgl-row:last-child{border-bottom:none;}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{padding:10px 14px;text-align:right;font-size:11.5px;color:var(--ink4);font-weight:700;border-bottom:1.5px solid var(--border);background:var(--bg);}
+.tbl td{padding:12px 14px;text-align:right;font-size:13px;border-bottom:1px solid var(--border);}
+.tbl tr:hover td{background:#f8faff;}
+.tbl tr:last-child td{border-bottom:none;}
+
+/* ── PROGRESS ── */
+.pbar{height:7px;background:var(--bg2);border-radius:5px;overflow:hidden;}
+.pbar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--brand),#60a5fa);}
+.progress-ring{display:flex;flex-direction:column;align-items:center;}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+.modal{background:#fff;border-radius:var(--r);padding:32px;width:100%;max-width:460px;box-shadow:var(--shadow2);position:relative;max-height:90vh;overflow-y:auto;}
+.modal h2{font-size:20px;font-weight:900;margin-bottom:6px;}
+.modal-sub{font-size:13px;color:var(--ink3);margin-bottom:22px;}
+.modal-close{position:absolute;top:14px;left:14px;background:var(--bg2);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px;color:var(--ink3);}
+.modal-wide{max-width:640px;}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+
+/* ── TABS ── */
+.tabs{display:inline-flex;background:var(--bg2);border-radius:10px;padding:4px;gap:3px;}
+.tab{padding:7px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink3);transition:all .15s;}
+.tab.on{background:#fff;color:var(--brand);box-shadow:0 1px 5px rgba(0,0,0,.07);}
+
+/* ── AVATAR ── */
+.av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0;}
+
+/* ════════════════════════════
+   NELC TOP BANNER
+════════════════════════════ */
+.nelc-bar{background:var(--nelc);padding:8px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.nelc-bar-l{display:flex;align-items:center;gap:10px;color:#fff;}
+.nelc-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 12px;font-size:11.5px;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;}
+.nelc-bar-r{display:flex;align-items:center;gap:8px;}
+.gov-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:3px 10px;font-size:11px;color:rgba(255,255,255,.85);}
+
+/* ════════════════════════════
+   SITE NAV
+════════════════════════════ */
+#site-wrap{display:block;}
+#admin-wrap{display:none;}
+.sp{display:none;}.sp.on{display:block;}
+
+.site-nav{position:sticky;top:0;z-index:500;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.site-nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 5%;gap:14px;}
+.site-logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--brand),#60a5fa);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#fff;}
+.logo-name{font-size:17px;font-weight:900;}
+.logo-name span{color:var(--brand);}
+.nelc-small{font-size:9.5px;font-weight:700;background:var(--nelc-l);color:var(--nelc);padding:2px 7px;border-radius:8px;display:block;margin-top:1px;}
+.site-menu{display:flex;align-items:center;gap:2px;}
+.site-menu a{padding:7px 11px;border-radius:7px;font-size:13px;font-weight:600;color:var(--ink2);transition:all .15s;cursor:pointer;}
+.site-menu a:hover,.site-menu a.on{background:var(--brand-l);color:var(--brand);}
+.nav-actions{display:flex;align-items:center;gap:8px;}
+.admin-btn{background:var(--brand-l);color:var(--brand);border:none;border-radius:7px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:5px;}
+.admin-btn:hover{background:var(--brand);color:#fff;}
+
+/* ════════════════════════════
+   HERO
+════════════════════════════ */
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#1d4ed8 100%);min-height:86vh;display:flex;align-items:center;padding:0 5%;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");}
+.hero-content{position:relative;z-index:2;max-width:580px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:6px 14px;color:rgba(255,255,255,.85);font-size:12.5px;font-weight:600;margin-bottom:18px;}
+.hero h1{font-size:clamp(32px,5vw,54px);font-weight:900;color:#fff;line-height:1.15;margin-bottom:14px;}
+.hero h1 span{color:#60a5fa;}
+.hero-desc{font-size:15px;color:rgba(255,255,255,.72);line-height:1.7;margin-bottom:28px;max-width:460px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px;}
+.hero-nelc{display:flex;align-items:center;gap:10px;background:rgba(0,99,65,.3);border:1px solid rgba(0,99,65,.5);border-radius:10px;padding:10px 16px;color:#fff;font-size:13px;font-weight:600;}
+.hero-stats{display:flex;gap:26px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);}
+.hero-stat .v{font-size:22px;font-weight:900;color:#fff;}
+.hero-stat .l{font-size:11.5px;color:rgba(255,255,255,.5);margin-top:2px;}
+.hero-deco{position:absolute;left:5%;top:50%;transform:translateY(-50%);font-size:180px;opacity:.05;user-select:none;}
+
+/* SECTIONS */
+.section{padding:68px 5%;}
+.section-alt{background:var(--bg2);}
+.sh{text-align:center;margin-bottom:42px;}
+.sh .ey{display:inline-block;background:var(--brand-l);color:var(--brand);font-size:12px;font-weight:700;padding:4px 14px;border-radius:20px;margin-bottom:10px;}
+.sh h2{font-size:clamp(22px,3.5vw,34px);font-weight:900;margin-bottom:10px;}
+.sh p{font-size:14.5px;color:var(--ink3);max-width:500px;margin:0 auto;line-height:1.7;}
+
+/* COURSE CARD */
+.cc{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:all .2s;cursor:pointer;}
+.cc:hover{transform:translateY(-4px);box-shadow:var(--shadow2);}
+.cc-thumb{height:148px;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative;}
+.cc-seats{position:absolute;top:9px;left:9px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:7px;}
+.cc-nelc{position:absolute;top:9px;right:9px;background:var(--nelc);color:#fff;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:7px;}
+.cc-body{padding:15px;}
+.cc-cat{font-size:10px;font-weight:700;background:var(--brand-l);color:var(--brand);padding:2px 8px;border-radius:7px;display:inline-block;margin-bottom:7px;}
+.cc-title{font-size:14.5px;font-weight:800;margin-bottom:5px;}
+.cc-desc{font-size:12px;color:var(--ink3);line-height:1.55;margin-bottom:10px;}
+.cc-foot{display:flex;align-items:center;justify-content:space-between;}
+.cc-price{font-size:16px;font-weight:900;color:var(--brand);}
+.cc-old{font-size:11.5px;color:var(--ink4);text-decoration:line-through;margin-right:4px;}
+.cc-stars{font-size:11.5px;color:var(--amber);}
+.cc-meta{display:flex;gap:12px;font-size:11.5px;color:var(--ink4);margin-bottom:8px;}
+.cc-meta span{display:flex;align-items:center;gap:3px;}
+
+/* BLOG CARD */
+.bc{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .2s;}
+.bc:hover{transform:translateY(-3px);box-shadow:var(--shadow2);}
+.bc-img{height:135px;display:flex;align-items:center;justify-content:center;font-size:44px;}
+.bc-body{padding:15px;}
+.bc-cat{font-size:10px;font-weight:700;background:var(--green-l);color:var(--green);padding:2px 8px;border-radius:7px;display:inline-block;margin-bottom:7px;}
+.bc-title{font-size:14px;font-weight:800;margin-bottom:5px;}
+.bc-exc{font-size:12px;color:var(--ink3);line-height:1.55;margin-bottom:9px;}
+.bc-meta{font-size:11px;color:var(--ink4);display:flex;gap:10px;}
+
+/* PRODUCT CARD */
+.pc{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .2s;}
+.pc:hover{transform:translateY(-3px);box-shadow:var(--shadow2);}
+.pc-thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:46px;}
+.pc-body{padding:14px;}
+
+/* FEATURES */
+.feat{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:22px;transition:all .2s;}
+.feat:hover{border-color:var(--brand);box-shadow:0 4px 20px rgba(29,78,216,.1);}
+.feat-ico{width:44px;height:44px;border-radius:11px;background:var(--brand-l);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px;}
+.feat-title{font-size:14px;font-weight:800;margin-bottom:5px;}
+.feat-desc{font-size:12.5px;color:var(--ink3);line-height:1.6;}
+
+/* NELC COMPLIANCE BOX */
+.nelc-box{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid #86efac;border-radius:var(--r);padding:24px;}
+.nelc-box h3{font-size:16px;font-weight:800;color:var(--nelc);margin-bottom:12px;}
+.nelc-check{display:flex;align-items:flex-start;gap:8px;margin-bottom:9px;font-size:13px;color:var(--ink2);}
+.nelc-check::before{content:'✓';color:var(--green);font-weight:900;flex-shrink:0;margin-top:1px;}
+
+/* INSTRUCTOR CARD */
+.inst-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:20px;text-align:center;}
+.inst-ava{width:70px;height:70px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(135deg,#dbeafe,#e0e7ff);}
+.inst-name{font-size:14px;font-weight:800;margin-bottom:3px;}
+.inst-role{font-size:12px;color:var(--ink4);margin-bottom:8px;}
+.inst-stats{display:flex;justify-content:center;gap:16px;font-size:11.5px;color:var(--ink3);}
+
+/* TESTIMONIAL */
+.tsti{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:20px;}
+.tsti-stars{color:var(--amber);font-size:14px;margin-bottom:8px;}
+.tsti-txt{font-size:13.5px;color:var(--ink2);line-height:1.7;margin-bottom:13px;font-style:italic;}
+.tsti-author{display:flex;align-items:center;gap:10px;}
+
+/* STEP */
+.step{display:flex;gap:14px;padding:20px;align-items:flex-start;}
+.step-num{width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-title{font-size:15px;font-weight:800;margin-bottom:5px;}
+.step-desc{font-size:13px;color:var(--ink3);line-height:1.6;}
+
+/* PAYMENT */
+.pay-logos{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;}
+.pay-logo{border:1.5px solid var(--border);border-radius:8px;padding:6px 14px;font-size:12px;font-weight:800;}
+
+/* ATTENDANCE / POLICY SECTION */
+.policy-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:20px;}
+.policy-title{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.policy-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;font-size:13px;color:var(--ink2);line-height:1.6;}
+.policy-item::before{content:'•';color:var(--brand);font-weight:900;flex-shrink:0;}
+
+/* OPEN CONTENT */
+.oer-card{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid #bfdbfe;border-radius:var(--r);padding:22px;}
+
+/* CTA */
+.cta-wrap{background:linear-gradient(135deg,#0f172a,#1d4ed8);padding:76px 5%;text-align:center;}
+.cta-wrap h2{font-size:32px;font-weight:900;color:#fff;margin-bottom:12px;}
+.cta-wrap p{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:26px;}
+
+/* FOOTER */
+.footer{background:#0f172a;padding:50px 5% 22px;}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:34px;margin-bottom:34px;}
+.fb .fn{font-size:19px;font-weight:900;color:#fff;margin-bottom:8px;}
+.fb p{font-size:13px;color:rgba(255,255,255,.4);line-height:1.7;}
+.fc h4{font-size:13px;font-weight:800;color:#fff;margin-bottom:11px;}
+.fc a{display:block;font-size:13px;color:rgba(255,255,255,.4);margin-bottom:7px;cursor:pointer;transition:color .15s;}
+.fc a:hover{color:#fff;}
+.footer-nelc{background:rgba(0,99,65,.3);border:1px solid rgba(0,99,65,.5);border-radius:9px;padding:12px 14px;margin-top:14px;color:rgba(255,255,255,.75);font-size:12px;}
+.footer-bot{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-bot p{font-size:12px;color:rgba(255,255,255,.3);}
+
+/* STICKY NAV ANNOUNCEMENT */
+.announce-bar{background:linear-gradient(135deg,#1d4ed8,#7c3aed);padding:9px 5%;text-align:center;color:#fff;font-size:13px;font-weight:600;}
+.announce-bar a{color:#fde68a;text-decoration:underline;cursor:pointer;}
+</style>
+<link rel="stylesheet" href="platform.css"></head>
+<body>
+<!-- NELC BAR -->
+<!-- ANNOUNCE -->
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <div class="site-logo" onclick="sPage('home')"><img src="assets/logo.jpg" alt="متمرس برو" style="width:140px;max-height:56px;object-fit:contain"></div>
+    <div class="site-menu">
+      <a class="on" onclick="sPage('home')">الرئيسية</a>
+      <a onclick="sPage('courses')">الدورات</a>
+      <a onclick="sPage('instructors')">المدربون</a>
+      <a onclick="sPage('products')">المنتجات</a>
+      <a onclick="sPage('blog')">المدونة</a>
+      <a onclick="sPage('policies')">السياسات</a>
+      <a onclick="sPage('nelc')">الاعتماد والسياسات</a>
+    </div>
+    <div class="nav-actions"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-outline btn-sm" onclick="Platform.learner()">دوراتي</button><button class="btn btn-brand btn-sm" onclick="Platform.profile()">حساب تجريبي</button><button class="btn btn-outline btn-sm" onclick="Platform.admin()">لوحة الإدارة</button></div></div>
+  </div>
+</nav>
+
+<!-- ════════════════ PUBLIC SITE ════════════════ -->
+<div id="site-wrap">
+
+<!-- HOME PAGE -->
+<div id="sp-home" class="sp on" data-title="طوّر مهاراتك مع متمرس"></div><!-- /sp-home -->
+<!-- COURSES PAGE -->
+<div id="sp-courses" class="sp" data-title="🎬 جميع الدورات"></div>
+
+<!-- INSTRUCTORS PAGE -->
+<div id="sp-instructors" class="sp" data-title="👨‍🏫 فريق المدربين التجريبي"></div>
+
+<!-- PRODUCTS PAGE -->
+<div id="sp-products" class="sp" data-title="💿 المنتجات الرقمية"></div>
+
+<!-- BLOG PAGE -->
+<div id="sp-blog" class="sp" data-title="📰 مدونة متمرس"></div>
+
+<!-- POLICIES PAGE -->
+<div id="sp-policies" class="sp" data-title="📋 السياسات والأحكام"></div>
+</div>
+
+<!-- NELC ACCREDITATION PAGE -->
+<div id="sp-nelc" class="sp" data-title="الاعتماد والترخيص — قيد التحقق"></div>
+
+<!-- ABOUT PAGE -->
+<div id="sp-about" class="sp" data-title="عن منصة متمرس"></div>
+
+<!-- /site-wrap -->
+<!-- ════════════════ ADMIN PANEL ════════════════ -->
+<style>
+.adm-sb{position:fixed;top:0;right:0;width:250px;height:100vh;background:#fff;border-left:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;z-index:200;}
+.adm-sb::-webkit-scrollbar{width:3px;}.adm-sb::-webkit-scrollbar-thumb{background:var(--border);}
+.adm-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff;z-index:2;}
+.adm-logo-w{display:flex;align-items:center;gap:8px;}
+.adm-mark{width:30px;height:30px;background:linear-gradient(135deg,var(--brand),#60a5fa);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;}
+.back-btn{background:var(--bg2);border:none;border-radius:7px;padding:5px 9px;font-size:11px;font-weight:700;color:var(--ink3);cursor:pointer;display:flex;align-items:center;gap:3px;}
+.back-btn:hover{background:var(--brand-l);color:var(--brand);}
+.adm-nav{flex:1;padding:4px 0;}
+.mg{margin-bottom:1px;}
+.mi{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;cursor:pointer;transition:background .12s;user-select:none;}
+.mi:hover{background:#f8faff;}
+.mi.on{background:var(--brand-l);}
+.mi.on .mi-label{color:var(--brand);font-weight:700;}
+.mi.on .mi-ic{background:var(--brand);color:#fff;}
+.mi-l{display:flex;align-items:center;gap:7px;}
+.mi-ic{width:28px;height:28px;border-radius:7px;background:var(--bg2);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.mi-label{font-size:12.5px;font-weight:500;color:var(--ink);}
+.mi-r{display:flex;align-items:center;gap:4px;}
+.mb{min-width:18px;height:18px;border-radius:9px;background:var(--brand);color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;}
+.mb.g{background:var(--green);}
+.marr{font-size:9px;color:var(--ink4);transition:transform .2s;}
+.mi.open>.mi-r>.marr{transform:rotate(-90deg);}
+.mc{display:none;background:#fafbff;border-right:3px solid var(--brand-l);margin-right:12px;}
+.mc.vis{display:block;}
+.mci{display:flex;align-items:center;gap:6px;padding:7px 12px 7px 9px;cursor:pointer;font-size:12px;color:var(--ink3);transition:all .12s;}
+.mci:hover{color:var(--brand);background:#f0f5ff;}
+.mci.on{color:var(--brand);font-weight:700;background:#ebf2ff;}
+.mci-ic{width:15px;text-align:center;font-size:11.5px;}
+.pro-lbl{margin-right:auto;background:var(--amber-l);color:var(--amber);font-size:8.5px;padding:1px 5px;border-radius:5px;font-weight:700;}
+.adm-foot{padding:10px;border-top:1px solid var(--border);}
+.adm-foot-in{background:var(--bg);border-radius:9px;padding:9px 11px;display:flex;align-items:center;gap:8px;}
+/* NELC ADMIN SIDEBAR BADGE */
+.nelc-adm-badge{background:#e6f2ec;border:1px solid #86efac;border-radius:7px;padding:6px 10px;margin:8px 12px;font-size:11px;color:var(--nelc);font-weight:700;display:flex;align-items:center;gap:5px;}
+
+.adm-top{position:fixed;top:0;right:250px;left:0;height:54px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:100;}
+.adm-main{margin-right:250px;margin-top:54px;padding:20px 22px 44px;min-height:calc(100vh - 54px);}
+.apg{display:none;}.apg.on{display:block;}
+.ph{margin-bottom:16px;}.ph-bc{font-size:11px;color:var(--ink4);margin-bottom:4px;}.ph-bc span{color:var(--brand);}
+.ph h1{font-size:19px;font-weight:900;}.ph p{font-size:12px;color:var(--ink4);margin-top:2px;}
+
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
+.sg3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.setg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.set-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:17px;cursor:pointer;transition:box-shadow .15s,border-color .15s;display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+.set-card:hover{box-shadow:0 4px 20px rgba(29,78,216,.1);border-color:#c7d7ff;}
+.sc-ico2{font-size:24px;}.set-title{font-size:13px;font-weight:800;text-align:right;}.set-sub{font-size:11px;color:var(--ink4);text-align:right;line-height:1.5;}
+
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+.bar-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.bar-nm{font-size:12px;color:var(--ink3);flex:1;}
+.bar-track{flex:2;background:var(--bg2);border-radius:4px;height:6px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;}
+.bar-val{font-size:11.5px;font-weight:700;min-width:42px;text-align:left;}
+
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-hd{text-align:center;font-size:10.5px;font-weight:700;color:var(--ink4);padding:4px 0;}
+.cal-d{text-align:center;padding:6px 2px;border-radius:6px;font-size:12.5px;cursor:pointer;transition:all .15s;}
+.cal-d:hover{background:var(--brand-l);}
+.cal-d.today{background:var(--brand);color:#fff;font-weight:800;}
+.cal-d.other{color:var(--ink4);}
+
+.urow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);}
+.urow:last-child{border-bottom:none;}
+.mrow{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.mrow:hover{background:#f8faff;}.mrow:last-child{border-bottom:none;}
+.munread{width:7px;height:7px;border-radius:50%;background:var(--brand);flex-shrink:0;margin-top:5px;}
+.cmpl{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px;}
+.cpn{background:#fff;border:2px dashed var(--border);border-radius:var(--r);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+.cpn-code{font-size:16px;font-weight:900;color:var(--brand);letter-spacing:2px;}
+.fcrd{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px;}
+.fbig{font-size:30px;font-weight:900;}
+.pmrow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);}
+.pmrow:last-child{border-bottom:none;}
+.pmm{display:flex;align-items:center;gap:8px;}
+.pmlogo{width:40px;height:24px;border-radius:5px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;}
+.cdunit{text-align:center;}
+.cdnum{font-size:34px;font-weight:900;color:var(--brand);background:var(--brand-l);border-radius:9px;padding:8px 12px;display:block;}
+.cdlbl{font-size:10.5px;color:var(--ink4);margin-top:2px;display:block;}
+.cdsep{font-size:32px;font-weight:900;color:var(--ink4);padding-top:8px;}
+.admc{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.adm-perms{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;}
+.ptag{font-size:9.5px;background:var(--brand-l);color:var(--brand);padding:2px 7px;border-radius:7px;font-weight:600;}
+.apromo{background:linear-gradient(135deg,var(--brand),#0ea5e9);border-radius:var(--r);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;color:#fff;gap:10px;}
+.apromo-btn{background:#fff;color:var(--brand);border:none;border-radius:7px;padding:6px 14px;font-weight:700;font-size:12.5px;flex-shrink:0;cursor:pointer;}
+.tgl-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);}
+.tgl-row:last-child{border-bottom:none;}
+.srvc{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px;cursor:pointer;}
+.srvc:hover{box-shadow:var(--shadow2);}
+
+/* NELC ADMIN SECTION */
+.nelc-section{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1.5px solid #86efac;border-radius:var(--r);padding:18px;margin-bottom:16px;}
+.nelc-stat{background:#fff;border:1px solid #86efac;border-radius:var(--r2);padding:14px;text-align:center;}
+.nelc-stat .nv{font-size:24px;font-weight:900;color:var(--nelc);}
+.nelc-stat .nl{font-size:11px;color:var(--ink3);margin-top:2px;}
+.nelc-chk{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid rgba(0,99,65,.1);font-size:12.5px;color:var(--ink2);}
+.nelc-chk:last-child{border-bottom:none;}
+.nelc-chk::before{content:'✅';flex-shrink:0;}
+.nelc-chk.warn::before{content:'⚠️';}
+.nelc-chk.fail::before{content:'❌';}
+</style>
+
+<div id="admin-wrap">
+  <aside class="adm-sb">
+    <div class="adm-head">
+      <div class="adm-logo-w"><div class="adm-mark">م</div><div style="font-size:12.5px;font-weight:800;">لوحة التحكم</div></div>
+      <button class="back-btn" onclick="showSite()">← الموقع</button>
+    </div>
+    <div class="nelc-adm-badge">نسخة تطوير · الاعتماد قيد التحقق</div>
+    <nav class="adm-nav">
+      <div class="mg"><div class="mi on" onclick="aGo('dashboard',this)"><div class="mi-l"><div class="mi-ic">📊</div><span class="mi-label">الإحصائيات</span></div></div></div>
+      <div class="mg"><div class="mi" onclick="aGo('nelc-compliance',this)"><div class="mi-l"><div class="mi-ic">🏛️</div><span class="mi-label">امتثال NELC</span></div><div class="mi-r"><span class="mb g" style="font-size:8px;padding:0 4px;">جديد</span></div></div></div>
+      <div class="mg"><div class="mi" onclick="aGo('reports',this)"><div class="mi-l"><div class="mi-ic">📄</div><span class="mi-label">التقارير</span></div></div></div>
+      <div class="mg"><div class="mi" onclick="aGo('orders',this)"><div class="mi-l"><div class="mi-ic">🛒</div><span class="mi-label">الطلبات</span></div></div></div>
+      <div class="mg"><div class="mi" onclick="aGo('store',this)"><div class="mi-l"><div class="mi-ic">🏪</div><span class="mi-label">المتجر</span></div></div></div>
+      <div class="mg">
+        <div class="mi" onclick="aTog(this)"><div class="mi-l"><div class="mi-ic">🎬</div><span class="mi-label">الدورات والمسارات</span></div><div class="mi-r"><span class="marr">◀</span></div></div>
+        <div class="mc"><div class="mci" onclick="aGo('courses',this)"><span class="mci-ic">📋</span>الدورات</div><div class="mci" onclick="aGo('paths',this)"><span class="mci-ic">🔀</span>المسارات التعليمية</div><div class="mci" onclick="aGo('leveltest',this)"><span class="mci-ic">✅</span>اختبار المستوى</div><div class="mci" onclick="aGo('cattags',this)"><span class="mci-ic">🏷️</span>التصنيفات</div><div class="mci" onclick="aGo('attendance',this)"><span class="mci-ic">📊</span>تقارير الحضور</div></div>
+      </div>
+      <div class="mg">
+        <div class="mi" onclick="aTog(this)"><div class="mi-l"><div class="mi-ic">📅</div><span class="mi-label">حجز المواعيد</span></div><div class="mi-r"><span class="marr">◀</span></div></div>
+        <div class="mc"><div class="mci" onclick="aGo('appointments',this)"><span class="mci-ic">📅</span>المواعيد</div><div class="mci" onclick="aGo('appt-orders',this)"><span class="mci-ic">🛒</span>طلبات المواعيد</div></div>
+      </div>
+      <div class="mg">
+        <div class="mi" onclick="aTog(this)"><div class="mi-l"><div class="mi-ic">📰</div><span class="mi-label">قاعدة المعرفة</span></div><div class="mi-r"><span class="marr">◀</span></div></div>
+        <div class="mc"><div class="mci" onclick="aGo('articles',this)"><span class="mci-ic">≡</span>المقالات</div><div class="mci" onclick="aGo('art-cats',this)"><span class="mci-ic">🏷️</span>التصنيفات</div><div class="mci" onclick="aGo('videos',this)"><span class="mci-ic">▶️</span>الفيديوهات</div><div class="mci" onclick="aGo('oer',this)"><span class="mci-ic">🌐</span>المحتوى المفتوح OERx</div></div>
+      </div>
+      <div class="mg">
+        <div class="mi" onclick="aTog(this)"><div class="mi-l"><div class="mi-ic">📋</div><span class="mi-label">خدمات</span></div><div class="mi-r"><span class="marr">◀</span></div></div>
+        <div class="mc"><div class="mci" onclick="aGo('pages',this)"><span class="mci-ic">≡</span>الصفحات التعريفية</div><div class="mci" onclick="aGo('virtual-class',this)"><span class="mci-ic">🖥️</span>فصل افتراضي<span class="pro-lbl">⚡</span></div><div class="mci" onclick="aGo('packages',this)"><span class="mci-ic">📦</span>الباقات</div><div class="mci" onclick="aGo('digital-products',this)"><span class="mci-ic">💿</span>المنتجات الرقمية</div><div class="mci" onclick="aGo('certs',this)"><span class="mci-ic">🎓</span>إدارة الشهادات</div></div>
+      </div>
+      <div class="mg">
+        <div class="mi" onclick="aTog(this)"><div class="mi-l"><div class="mi-ic">⚡</div><span class="mi-label">تفاعل</span></div><div class="mi-r"><span class="marr">◀</span></div></div>
+        <div class="mc"><div class="mci" onclick="aGo('users',this)"><span class="mci-ic">👥</span>مستخدمين</div><div class="mci" onclick="aGo('ratings',this)"><span class="mci-ic">⭐</span>التقييم</div><div class="mci" onclick="aGo('forum',this)"><span class="mci-ic">💬</span>المنتدى</div><div class="mci" onclick="aGo('push',this)"><span class="mci-ic">🔔</span>ارسال اشعار</div><div class="mci" onclick="aGo('complaints',this)"><span class="mci-ic">📥</span>الشكاوي والاقتراحات</div><div class="mci" onclick="aGo('surveys',this)"><span class="mci-ic">📋</span>الاستمارات</div></div>
+      </div>
+      <div class="mg"><div class="mi" onclick="aGo('messages',this)"><div class="mi-l"><div class="mi-ic">💌</div><span class="mi-label">مراسلات المستخدمين</span></div><div class="mi-r"><span class="mb">9</span></div></div></div>
+      <div class="mg">
+        <div class="mi" onclick="aTog(this)"><div class="mi-l"><div class="mi-ic">💰</div><span class="mi-label">المالية</span></div><div class="mi-r"><span class="marr">◀</span></div></div>
+        <div class="mc"><div class="mci" onclick="aGo('finance',this)"><span class="mci-ic">📈</span>المبيعات والأرباح</div><div class="mci" onclick="aGo('payments',this)"><span class="mci-ic">💳</span>الدفعات</div><div class="mci" onclick="aGo('acad-plan',this)"><span class="mci-ic">🏛️</span>باقة الأكاديمية</div><div class="mci" onclick="aGo('plan-addons',this)"><span class="mci-ic">➕</span>إضافات الباقات</div></div>
+      </div>
+      <div class="mg">
+        <div class="mi" onclick="aTog(this)"><div class="mi-l"><div class="mi-ic">📣</div><span class="mi-label">التسويق</span></div><div class="mi-r"><span class="marr">◀</span></div></div>
+        <div class="mc"><div class="mci" onclick="aGo('affiliate',this)"><span class="mci-ic">🤝</span>التسويق بالعمولة</div><div class="mci" onclick="aGo('abandoned',this)"><span class="mci-ic">🛒</span>السلات المتروكة</div><div class="mci" onclick="aGo('coupons',this)"><span class="mci-ic">🏷️</span>كوبونات التخفيض</div><div class="mci" onclick="aGo('mkt-settings',this)"><span class="mci-ic">⚙️</span>اعدادات التسويق</div><div class="mci" onclick="aGo('countdown',this)"><span class="mci-ic">⏱️</span>عداد تنازلي</div></div>
+      </div>
+      <div class="mg">
+        <div class="mi" onclick="aTog(this)"><div class="mi-l"><div class="mi-ic">🗓️</div><span class="mi-label">الفعاليات</span></div><div class="mi-r"><span class="marr">◀</span></div></div>
+        <div class="mc"><div class="mci" onclick="aGo('events',this)"><span class="mci-ic">📅</span>الفعاليات</div><div class="mci" onclick="aGo('discount-groups',this)"><span class="mci-ic">🎁</span>مجموعات الخصم</div></div>
+      </div>
+      <div class="mg"><div class="mi" onclick="aGo('settings',this)"><div class="mi-l"><div class="mi-ic">⚙️</div><span class="mi-label">اعدادات</span></div></div></div>
+      <div class="mg"><div class="mi" onclick="aGo('admins',this)"><div class="mi-l"><div class="mi-ic">👮</div><span class="mi-label">المشرفين</span></div><div class="mi-r"><span class="mb">4</span></div></div></div>
+      <div class="mg"><div class="mi" onclick="showSite()"><div class="mi-l"><div class="mi-ic">👁️</div><span class="mi-label">معاينة الموقع</span></div></div></div>
+    </nav>
+    <div class="adm-foot"><div class="adm-foot-in"><div style="font-size:18px;">🎓</div><div><div style="font-size:12.5px;font-weight:800;">متمرس</div><div style="font-size:10.5px;color:var(--ink4);">mtmrspro.com</div></div></div></div>
+  </aside>
+
+  <header class="adm-top"><div class="v2-admin-top"><button class="btn btn-outline btn-sm" id="mobile-menu">☰ القائمة</button><button class="btn btn-brand btn-sm" onclick="Platform.quick()">＋ إضافة</button><a class="btn btn-outline btn-sm" href="studio.html">استوديو المدرب ↗</a><button class="btn btn-outline btn-sm" onclick="showSite()">الموقع العام</button><span class="tag tag-amber">بيئة محلية تجريبية</span></div></header>
+
+  <main class="adm-main">
+    <!-- DASHBOARD -->
+    <div id="ap-dashboard" class="apg on" data-title="📊 الإحصائيات"></div>
+
+    <!-- NELC COMPLIANCE PAGE -->
+    <div id="ap-nelc-compliance" class="apg" data-title="🏛️ لوحة امتثال"></div>
+
+    <!-- ATTENDANCE TRACKING PAGE -->
+    <div id="ap-attendance" class="apg" data-title="📊 تقارير الحضور —"></div>
+
+    <!-- CERTIFICATES MANAGEMENT -->
+    <div id="ap-certs" class="apg" data-title="🎓 إدارة الشهادات"></div>
+
+    <!-- OERx CONTENT -->
+    <div id="ap-oer" class="apg" data-title="🌐 إدارة المحتوى المفتوح OERx"></div>
+
+    <!-- REPORTS -->
+    <div id="ap-reports" class="apg" data-title="📄 التقارير"></div>
+
+    <!-- ORDERS -->
+    <div id="ap-orders" class="apg" data-title="🛒 الطلبات"></div>
+
+    <!-- STORE -->
+    <div id="ap-store" class="apg" data-title="🏪 المتجر"></div>
+
+    <!-- COURSES -->
+    <div id="ap-courses" class="apg" data-title="🎬 الدورات"></div>
+
+    <!-- PATHS -->
+    <div id="ap-paths" class="apg" data-title="🔀 المسارات التعليمية"></div>
+
+    <!-- LEVEL TEST -->
+    <div id="ap-leveltest" class="apg" data-title="✅ اختبار تحديد المستوى"></div>
+
+    <!-- CATTAGS -->
+    <div id="ap-cattags" class="apg" data-title="🏷️ تصنيفات الدورات"></div>
+
+    <!-- APPOINTMENTS -->
+    <div id="ap-appointments" class="apg" data-title="📅 المواعيد"></div>
+
+    <!-- APPT-ORDERS -->
+    <div id="ap-appt-orders" class="apg" data-title="🛒 طلبات المواعيد"></div>
+
+    <!-- ARTICLES -->
+    <div id="ap-articles" class="apg" data-title="📰 المقالات"></div>
+
+    <!-- ART-CATS -->
+    <div id="ap-art-cats" class="apg" data-title="🏷️ تصنيفات المقالات"></div>
+
+    <!-- VIDEOS -->
+    <div id="ap-videos" class="apg" data-title="▶️ الفيديوهات"></div>
+
+    <!-- PAGES -->
+    <div id="ap-pages" class="apg" data-title="≡ الصفحات التعريفية"></div>
+
+    <!-- VIRTUAL CLASS -->
+    <div id="ap-virtual-class" class="apg" data-title="🖥️ الفصل الدراسي الافتراضي"></div>
+
+    <!-- PACKAGES -->
+    <div id="ap-packages" class="apg" data-title="📦 الباقات"></div>
+
+    <!-- DIGITAL PRODUCTS -->
+    <div id="ap-digital-products" class="apg" data-title="💿 المنتجات الرقمية"></div>
+
+    <!-- USERS -->
+    <div id="ap-users" class="apg" data-title="👥 المستخدمين"></div>
+
+    <!-- RATINGS -->
+    <div id="ap-ratings" class="apg" data-title="⭐ التقييمات"></div>
+
+    <!-- FORUM -->
+    <div id="ap-forum" class="apg" data-title="💬 المنتدى"></div>
+
+    <!-- PUSH -->
+    <div id="ap-push" class="apg" data-title="🔔 إرسال إشعار"></div>
+
+    <!-- COMPLAINTS -->
+    <div id="ap-complaints" class="apg" data-title="📥 الشكاوي والاقتراحات"></div>
+
+    <!-- SURVEYS -->
+    <div id="ap-surveys" class="apg" data-title="📋 الاستمارات"></div>
+
+    <!-- MESSAGES -->
+    <div id="ap-messages" class="apg" data-title="💌 مراسلات المستخدمين"></div>
+
+    <!-- FINANCE -->
+    <div id="ap-finance" class="apg" data-title="💰 المبيعات والأرباح"></div>
+
+    <!-- PAYMENTS -->
+    <div id="ap-payments" class="apg" data-title="💳 وسائل الدفع"></div>
+
+    <!-- ACAD PLAN -->
+    <div id="ap-acad-plan" class="apg" data-title="🏛️ باقة الأكاديمية"></div>
+
+    <!-- PLAN ADDONS -->
+    <div id="ap-plan-addons" class="apg" data-title="➕ إضافات الباقات"></div>
+
+    <!-- AFFILIATE -->
+    <div id="ap-affiliate" class="apg" data-title="🤝 التسويق بالعمولة"></div>
+
+    <!-- ABANDONED -->
+    <div id="ap-abandoned" class="apg" data-title="🛒 السلات المتروكة"></div>
+
+    <!-- COUPONS -->
+    <div id="ap-coupons" class="apg" data-title="🏷️ كوبونات التخفيض"></div>
+
+    <!-- MKT SETTINGS -->
+    <div id="ap-mkt-settings" class="apg" data-title="⚙️ اعدادات التسويق"></div>
+
+    <!-- COUNTDOWN -->
+    <div id="ap-countdown" class="apg" data-title="⏱️ العداد التنازلي"></div>
+
+    <!-- EVENTS -->
+    <div id="ap-events" class="apg" data-title="📅 الفعاليات"></div>
+
+    <!-- DISCOUNT GROUPS -->
+    <div id="ap-discount-groups" class="apg" data-title="🎁 مجموعات الخصم"></div>
+
+    <!-- SETTINGS -->
+    <div id="ap-settings" class="apg" data-title="⚙️ اعدادات المنصة"></div>
+
+    <!-- ADMINS -->
+    <div id="ap-admins" class="apg" data-title="👮 المشرفين"></div>
+
+  </main>
+</div><!-- /admin-wrap -->
+<!-- ════════════════ MODALS ════════════════ -->
+<!-- ════════════════ STATS CARD CSS MISSING ════════════════ -->
+<style>
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);}
+.sc-val{font-size:26px;font-weight:900;}
+.sc-lbl{font-size:11.5px;color:var(--ink4);margin-top:2px;}
+.sc-chg{font-size:11px;margin-top:4px;}
+.up{color:var(--green);}.dn{color:var(--red);}
+@media(max-width:800px){
+  .g2,.g3,.g4,.sg,.sg3,.tw,.setg,.form2,.form3{grid-template-columns:1fr 1fr!important;}
+  .g4{grid-template-columns:1fr 1fr!important;}
+  .fg{grid-template-columns:1fr 1fr!important;}
+  .adm-sb{transform:translateX(100%);transition:transform .3s;}
+  .adm-top{right:0!important;}
+  .adm-main{margin-right:0!important;}
+}
+</style>
+
+<!-- ════════════════ JAVASCRIPT ════════════════ -->
+<script>
+// ── SITE PAGES ──
+function sPage(id){
+  document.querySelectorAll('.sp').forEach(function(p){p.classList.remove('on');});
+  var t=document.getElementById('sp-'+id);
+  if(t){t.classList.add('on');}
+  window.scrollTo({top:0,behavior:'smooth'});
+  // update nav active
+  document.querySelectorAll('.site-menu a').forEach(function(a){a.classList.remove('on');});
+}
+
+// ── MODALS ──
+function openModal(id){
+  var m=document.getElementById('modal-'+id);
+  if(m){m.classList.remove('hidden');document.body.style.overflow='hidden';}
+}
+function closeModal(id){
+  var m=document.getElementById('modal-'+id);
+  if(m){m.classList.add('hidden');document.body.style.overflow='';}
+}
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.modal-overlay').forEach(function(o){
+    o.addEventListener('click',function(e){
+      if(e.target===o){o.classList.add('hidden');document.body.style.overflow='';}
+    });
+  });
+});
+
+// ── POLICIES TABS ──
+function showPolicy(id){
+  var all=['privacy','terms','attendance','cert','refund','integrity'];
+  all.forEach(function(p){
+    var el=document.getElementById('policy-'+p);
+    if(el){el.classList.add('hidden');}
+  });
+  var show=document.getElementById('policy-'+id);
+  if(show){show.classList.remove('hidden');}
+  // update tabs
+  var tabs=document.querySelectorAll('#sp-policies .tab');
+  var idx={privacy:0,terms:1,attendance:2,cert:3,refund:4,integrity:5};
+  tabs.forEach(function(t,i){t.classList.remove('on');});
+  if(tabs[idx[id]]){tabs[idx[id]].classList.add('on');}
+}
+
+// ── ADMIN AUTH ──
+function doAdminLogin(){
+  var e=document.getElementById('adm-email').value;
+  var p=document.getElementById('adm-pass').value;
+  if(e.length>0&&p.length>0){
+    closeModal('admin-login');
+    document.getElementById('site-wrap').style.display='none';
+    document.getElementById('admin-wrap').style.display='block';
+    document.body.style.overflow='';
+    window.scrollTo({top:0});
+  } else {
+    var ee=document.getElementById('adm-email');
+    var ep=document.getElementById('adm-pass');
+    ee.style.borderColor='var(--red)';
+    ep.style.borderColor='var(--red)';
+    setTimeout(function(){ee.style.borderColor='';ep.style.borderColor='';},1500);
+  }
+}
+function showSite(){
+  document.getElementById('admin-wrap').style.display='none';
+  document.getElementById('site-wrap').style.display='block';
+  window.scrollTo({top:0});
+}
+
+// ── ADMIN NAV ──
+function aGo(id,el){
+  document.querySelectorAll('.apg').forEach(function(p){p.classList.remove('on');});
+  var t=document.getElementById('ap-'+id);
+  if(t){t.classList.add('on');}
+  document.querySelectorAll('.mi').forEach(function(n){n.classList.remove('on');});
+  document.querySelectorAll('.mci').forEach(function(n){n.classList.remove('on');});
+  if(el){
+    el.classList.add('on');
+    if(el.classList.contains('mci')){
+      var mc=el.parentElement;
+      if(mc&&mc.classList.contains('mc')){
+        mc.classList.add('vis');
+        var mg=mc.parentElement;
+        if(mg){
+          var pmi=mg.querySelector(':scope > .mi');
+          if(pmi){pmi.classList.add('open');}
+        }
+      }
+    }
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function aTog(el){
+  var was=el.classList.contains('open');
+  document.querySelectorAll('.mi.open').forEach(function(n){
+    var hasActive=n.parentElement&&n.parentElement.querySelector('.mci.on');
+    if(!hasActive){n.classList.remove('open');}
+  });
+  document.querySelectorAll('.mc.vis').forEach(function(mc){
+    if(!mc.querySelector('.mci.on')){mc.classList.remove('vis');}
+  });
+  if(!was){
+    el.classList.add('open');
+    var mg=el.parentElement;
+    if(mg){var mc=mg.querySelector('.mc');if(mc){mc.classList.add('vis');}}
+  }
+}
+
+// ── TABS ──
+document.addEventListener('click',function(e){
+  if(e.target.classList.contains('tab')){
+    var p=e.target.parentElement;
+    p.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});
+    e.target.classList.add('on');
+  }
+});
+
+// ── TOGGLES ──
+document.addEventListener('click',function(e){
+  if(e.target.classList.contains('tgl')){
+    e.target.classList.toggle('on');
+  }
+});
+</script>
+<dialog id="v2-dialog"><div class="v2-modalhead"><h2 id="v2-title"></h2><button class="btn btn-outline btn-sm" id="v2-close">إغلاق</button></div><div id="v2-body"></div></dialog><div id="v2-toast" role="status"></div><script src="platform.js"></script></body>
+</html>
